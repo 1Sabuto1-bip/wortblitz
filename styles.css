@@ -227,6 +227,9 @@ body.board-mode main { width: 100%; max-width: none; }
 .board-sound-options p { color: var(--muted); line-height: 1.45; }
 .board-sound-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
 .board-sound-actions .secondary-button { min-height: 42px; padding: 7px 15px; font-size: .92rem; }
+.board-sound-actions .secondary-button.selected { background: #d7effb; border-color: #237eaf; color: #155073; }
+.board-custom-sounds[hidden] { display: none; }
+.board-custom-sounds > .secondary-button { margin-bottom: 14px; }
 .board-sound-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 9px; }
 .board-sound { position: relative; display: grid; place-items: center; gap: 4px; min-height: 103px; padding: 7px; border: 3px solid #d5e0e7; border-radius: 15px; background: white; color: var(--ink); cursor: pointer; }
 .board-sound.selected { border-color: #237eaf; background: #e5f5fc; }

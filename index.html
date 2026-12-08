@@ -156,12 +156,16 @@
           </div>
           <details class="board-sound-options" id="boardSoundOptions">
             <summary>Anlaute auswählen <span id="boardSoundSelectionCount">Alle Anlaute</span></summary>
-            <p>Tippe die Anlaute an, die in den Geheimwörtern vorkommen dürfen. Standardmäßig sind alle ausgewählt.</p>
+            <p>Welche Anlaute sollen in den Geheimwörtern vorkommen dürfen?</p>
             <div class="board-sound-actions">
-              <button class="secondary-button" id="boardSelectAllSounds" type="button">Alle auswählen</button>
-              <button class="secondary-button" id="boardClearSounds" type="button">Auswahl aufheben</button>
+              <button class="secondary-button selected" id="boardSelectAllSounds" type="button" aria-pressed="true">Alle Anlaute</button>
+              <button class="secondary-button" id="boardChooseSounds" type="button" aria-pressed="false">Selbst auswählen</button>
             </div>
-            <div class="board-sound-grid" id="boardSoundGrid" role="group" aria-label="Erlaubte Anlaute"></div>
+            <div class="board-custom-sounds" id="boardCustomSounds" hidden>
+              <p>Tippe auf die Bilder der Anlaute, die du verwenden möchtest. Ausgewählte Bilder bekommen einen Haken.</p>
+              <button class="secondary-button" id="boardClearSounds" type="button">Auswahl leeren</button>
+              <div class="board-sound-grid" id="boardSoundGrid" role="group" aria-label="Erlaubte Anlaute"></div>
+            </div>
           </details>
           <p class="board-sound-status" id="boardSoundStatus" role="status" aria-live="polite"></p>
           <button class="primary-button" id="startBoardSecret" type="button">Geheimwort starten</button>

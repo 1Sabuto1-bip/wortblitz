@@ -234,6 +234,7 @@ const state = {
   secretReady: false,
   boardLength: 3,
   boardSounds: new Set(Object.keys(ANLAUT_SYMBOLS)),
+  boardSoundMode: "all",
   boardPool: [],
   boardWord: null,
   boardDeck: [],
@@ -1217,8 +1218,14 @@ function boardEligibleWords() {
 function updateBoardSoundOptions() {
   const allSounds = Object.keys(ANLAUT_SYMBOLS);
   const count = state.boardSounds.size;
-  $("#boardSoundSelectionCount").textContent = count === allSounds.length
-    ? "Alle Anlaute" : `${count} von ${allSounds.length} ausgewählt`;
+  const custom = state.boardSoundMode === "custom";
+  $("#boardSoundSelectionCount").textContent = custom
+    ? `${count} von ${allSounds.length} ausgewählt` : "Alle Anlaute";
+  $("#boardCustomSounds").hidden = !custom;
+  $("#boardSelectAllSounds").classList.toggle("selected", !custom);
+  $("#boardSelectAllSounds").setAttribute("aria-pressed", String(!custom));
+  $("#boardChooseSounds").classList.toggle("selected", custom);
+  $("#boardChooseSounds").setAttribute("aria-pressed", String(custom));
   $$("#boardSoundGrid button").forEach((button) => {
     const selected = state.boardSounds.has(button.dataset.sound);
     button.classList.toggle("selected", selected);
@@ -1228,12 +1235,14 @@ function updateBoardSoundOptions() {
   const available = boardEligibleWords().length;
   if (!SECRET_WORDS[state.boardLength].length) {
     status.textContent = "Die Wortliste wird geladen …";
+  } else if (custom && !count) {
+    status.textContent = "Wähle die Anlaute aus, die du verwenden möchtest.";
   } else if (!available) {
     status.textContent = "Kein Wort passt zu dieser Auswahl. Wähle weitere Anlaute.";
   } else {
     status.textContent = `${available} ${available === 1 ? "passendes Geheimwort" : "passende Geheimwörter"} mit ${state.boardLength} Lautbildern.`;
   }
-  status.classList.toggle("is-empty", !available && !!SECRET_WORDS[state.boardLength].length);
+  status.classList.toggle("is-empty", !available && !!SECRET_WORDS[state.boardLength].length && !!count);
   $("#startBoardSecret").disabled = !available;
 }
 
@@ -1251,6 +1260,7 @@ function renderBoardSoundOptions() {
     letters.textContent = { oe: "Ö", ue: "Ü" }[sound] || sound.toUpperCase();
     button.append(letters);
     button.addEventListener("click", () => {
+      state.boardSoundMode = "custom";
       if (state.boardSounds.has(sound)) state.boardSounds.delete(sound);
       else state.boardSounds.add(sound);
       updateBoardSoundOptions();
@@ -1784,10 +1794,17 @@ $("#openBoardSecret").addEventListener("click", showBoardSecretSetup);
 $("#startBoardSecret").addEventListener("click", startBoardSecret);
 $("#changeBoardLength").addEventListener("click", showBoardSecretSetup);
 $("#boardSelectAllSounds").addEventListener("click", () => {
+  state.boardSoundMode = "all";
   state.boardSounds = new Set(Object.keys(ANLAUT_SYMBOLS));
   updateBoardSoundOptions();
 });
+$("#boardChooseSounds").addEventListener("click", () => {
+  if (state.boardSoundMode !== "custom") state.boardSounds.clear();
+  state.boardSoundMode = "custom";
+  updateBoardSoundOptions();
+});
 $("#boardClearSounds").addEventListener("click", () => {
+  state.boardSoundMode = "custom";
   state.boardSounds.clear();
   updateBoardSoundOptions();
 });
